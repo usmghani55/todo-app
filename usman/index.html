@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="vie33eport" content="width=device-width, initial-scale=1.0"/>
+  <title>Todo App</title>
+
+  <style>
+    body{
+      font-family: Arial;
+      background:#f4f4f4;
+      display:flex;
+      justify-content:center;
+      margin-top:50px;
+    }
+
+    .app{
+      background:white;
+      padding:20px;
+      width:350px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+   input{
+  width:70%;
+  padding:10px;
+  margin-bottom:10px;
+}
+
+button{
+  padding:10px;
+  background:blue;
+  color:white;
+}
+
+
+    li{
+      margin-top:10px;
+      background:#eee;
+      padding:10px;
+      display:flex;
+      justify-content:space-between;
+      border-radius:5px;
+    }
+
+    .done{
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .btn-row{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+    }
+
+    .delete-btn{
+      background:red;
+    }
+
+    .delete-all{
+      background:darkred;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+  <h2>Todo App</h2>
+
+  <input type="text" id="task" placeholder="Enter task">
+
+  <div class="btn-row">
+    <button onclick="addTask()">Add</button>
+    <button class="delete-all" onclick="deleteAll()">Delete All</button>
+  </div>
+
+  <ul id="list"></ul>
+</div>
+
+<script>
+
+function addTask(){
+
+  let task = document.getElementById("task");
+  let list = document.getElementById("list");
+
+  if(task.value.trim() === ""){
+    alert("Enter task");
+    return;
+  }
+
+  let li = document.createElement("li");
+
+  li.innerHTML = `
+    <span onclick="toggleTask(this)">
+      ${task.value}
+    </span>
+
+    <button class="delete-btn" onclick="deleteTask(this)">
+      Delete
+    </button>
+  `;
+
+  list.appendChild(li);
+
+  task.value = "";
+}
+
+function deleteTask(btn){
+  btn.parentElement.remove();
+}
+
+function toggleTask(item){
+  item.classList.toggle("done");
+}
+
+function deleteAll(){
+  document.getElementById("list").innerHTML = "";
+}
+
+</script>
+
+</body>
